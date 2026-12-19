@@ -1,71 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" width="100%" role="img" aria-label="OpenCode for Acode Banner">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0616"/>
-      <stop offset="55%" stop-color="#190c33"/>
-      <stop offset="100%" stop-color="#0e0a20"/>
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="60%" stop-color="#111114"/>
+      <stop offset="100%" stop-color="#171024"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7c3aed"/>
+    <linearGradient id="border" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3f3f46"/>
       <stop offset="50%" stop-color="#c084fc"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
-    </linearGradient>
-    <linearGradient id="emblem" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6d28d9"/>
-      <stop offset="100%" stop-color="#2e1065"/>
+      <stop offset="100%" stop-color="#3f3f46"/>
     </linearGradient>
     <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#c084fc" stroke-opacity="0.06" stroke-width="1"/>
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
     </pattern>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="12" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
   </defs>
 
-  <rect width="760" height="210" rx="18" fill="url(#bg)"/>
-  <rect width="760" height="210" rx="18" fill="url(#grid)"/>
-  <rect x="1" y="1" width="758" height="208" rx="17" fill="none" stroke="url(#accent)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect width="760" height="210" rx="16" fill="url(#bg)"/>
+  <rect width="760" height="210" rx="16" fill="url(#grid)"/>
+  <rect x="1" y="1" width="758" height="208" rx="15" fill="none" stroke="url(#border)" stroke-opacity="0.65" stroke-width="1.2"/>
 
-  <circle cx="640" cy="40" r="95" fill="#7c3aed" fill-opacity="0.14" filter="url(#glow)"/>
-  <circle cx="115" cy="175" r="75" fill="#38bdf8" fill-opacity="0.08" filter="url(#glow)"/>
-
-  <!-- Geometric Emblem -->
-  <g transform="translate(46,48)">
-    <rect width="108" height="108" rx="22" fill="url(#emblem)" stroke="#c084fc" stroke-opacity="0.65" stroke-width="1.5"/>
-    <rect x="16" y="18" width="76" height="72" rx="12" fill="#0d0818" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="29" cy="31" r="3.5" fill="#f87171"/>
-    <circle cx="41" cy="31" r="3.5" fill="#fbbf24"/>
-    <circle cx="53" cy="31" r="3.5" fill="#4ade80"/>
-    <path d="M 30 56 L 46 66 L 30 76" fill="none" stroke="#c084fc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="54" y1="76" x2="76" y2="76" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Official-style geometric OpenCode block emblem (pure code) -->
+  <g transform="translate(46,45)">
+    <rect width="118" height="118" rx="16" fill="#0a0a0a" stroke="#27272a" stroke-width="1.5"/>
+    <rect x="33" y="26" width="52" height="66" fill="#f1f1f1"/>
+    <rect x="46" y="39" width="26" height="13" fill="#0a0a0a"/>
+    <rect x="46" y="52" width="26" height="27" fill="#4e4e4e"/>
   </g>
 
   <!-- Title & Tagline -->
-  <g transform="translate(182,66)">
-    <rect x="0" y="-22" width="126" height="22" rx="11" fill="#7c3aed" fill-opacity="0.24" stroke="#c084fc" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="63" y="-7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#e9d5ff" text-anchor="middle" letter-spacing="0.8">ACODE · ALPINE</text>
+  <g transform="translate(192,66)">
+    <rect x="0" y="-22" width="124" height="22" rx="6" fill="#18181b" stroke="#3f3f46" stroke-width="1"/>
+    <text x="62" y="-7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#e4e4e7" text-anchor="middle" letter-spacing="0.8">ACODE · ALPINE</text>
 
-    <text x="0" y="34" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="800" fill="#f8fafc" letter-spacing="-0.8">OpenCode</text>
-    <text x="0" y="62" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15.5" font-weight="500" fill="#cbd5e1">Standalone OpenCode v2 plugin built 100% for Acode on Android</text>
-    <text x="0" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#94a3b8">CRAFTED BY <tspan fill="#e9d5ff" font-weight="700">KARIUMI</tspan>  ·  MIT LICENSE  ·  v0.1.0</text>
+    <text x="0" y="34" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="44" font-weight="800" fill="#f4f4f5" letter-spacing="-0.8">OpenCode</text>
+    <text x="0" y="62" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="15.5" font-weight="500" fill="#a1a1aa">Standalone OpenCode v2 plugin built 100% for Acode on Android</text>
+    <text x="0" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#71717a">CRAFTED BY <tspan fill="#e4e4e7" font-weight="700">KARIUMI</tspan>  ·  MIT LICENSE  ·  v0.1.0</text>
   </g>
 
   <!-- Status Pills -->
-  <g transform="translate(558,52)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
-    <rect x="0" y="0" width="158" height="28" rx="8" fill="#120b24" stroke="#c084fc" stroke-opacity="0.4"/>
-    <circle cx="14" cy="14" r="4" fill="#4ade80"/>
-    <text x="26" y="18" fill="#e2e8f0">acode :4130</text>
+  <g transform="translate(560,52)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+    <rect x="0" y="0" width="154" height="28" rx="6" fill="#111114" stroke="#27272a"/>
+    <circle cx="14" cy="14" r="3.5" fill="#4ade80"/>
+    <text x="26" y="18" fill="#e4e4e7">acode :4130</text>
 
-    <rect x="0" y="38" width="158" height="28" rx="8" fill="#120b24" stroke="#38bdf8" stroke-opacity="0.4"/>
-    <circle cx="14" cy="52" r="4" fill="#38bdf8"/>
-    <text x="26" y="56" fill="#e2e8f0">opencode v2</text>
+    <rect x="0" y="38" width="154" height="28" rx="6" fill="#111114" stroke="#27272a"/>
+    <circle cx="14" cy="52" r="3.5" fill="#38bdf8"/>
+    <text x="26" y="56" fill="#e4e4e7">opencode v2</text>
 
-    <rect x="0" y="76" width="158" height="28" rx="8" fill="#120b24" stroke="#a855f7" stroke-opacity="0.4"/>
-    <circle cx="14" cy="90" r="4" fill="#c084fc"/>
-    <text x="26" y="94" fill="#e2e8f0">PULSO config</text>
+    <rect x="0" y="76" width="154" height="28" rx="6" fill="#111114" stroke="#27272a"/>
+    <circle cx="14" cy="90" r="3.5" fill="#c084fc"/>
+    <text x="26" y="94" fill="#e4e4e7">PULSO config</text>
   </g>
 </svg>
