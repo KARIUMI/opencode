@@ -2,7 +2,7 @@
   "id": "com.kariumi.opco",
   "name": "OpenCode",
   "main": "main.js",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "readme": "readme.md",
   "icon": "icon.png",
   "files": [],
