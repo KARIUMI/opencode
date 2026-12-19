@@ -1,0 +1,48 @@
+name: Build & Publish Acode Plugin Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate manifest version matches tag
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER=$(python3 -c "import json; print(json.load(open('plugin.json'))['version'])")
+          echo "Tag: $TAG_VER | plugin.json: $PKG_VER"
+          if [ "$TAG_VER" != "$PKG_VER" ]; then
+            echo "Warning: tag version ($TAG_VER) differs from plugin.json ($PKG_VER)"
+          fi
+
+      - name: Build clean plugin ZIP
+        run: |
+          ZIP_NAME="OpenCode-${GITHUB_REF_NAME}.zip"
+          zip -r "$ZIP_NAME" . \
+            -x "*.git*" ".github/*" ".gitignore" "*.zip" "*.bak" "*.tmp"
+          SHA256=$(sha256sum "$ZIP_NAME" | awk '{print $1}')
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+          echo "ZIP_SHA256=$SHA256" >> "$GITHUB_ENV"
+          echo "SHA-256: $SHA256"
+
+      - name: Create or update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "OpenCode ${{ github.ref_name }}"
+          generate_release_notes: true
+          body: |
+            ### Verification
+            - **Asset:** `${{ env.ZIP_NAME }}`
+            - **SHA-256:** `${{ env.ZIP_SHA256 }}`
+          files: ${{ env.ZIP_NAME }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
