@@ -1,7 +1,7 @@
 (function () {
   const plugin = {
     id: 'com.kariumi.opco',
-    version: '0.1.0'
+    version: '0.1.1'
   };
 
   const STYLE_FILES = [
