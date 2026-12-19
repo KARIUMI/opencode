@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-19)
+
+### What's Improved
+- **Unified OpenCode monochrome palette (black / white / zinc):** updated the Acode side button (`side-button.js`), header bar, live boot console, error screen (`modules/ui/index.js`), stylesheets (`styles/*.css`), and README badges to match OpenCode's clean dark-and-light aesthetic.
+- **Mobile Acode README layout:** switched `assets/banner.svg` to a raw GitHub URL so it renders inside Acode's plugin viewer, replaced raw Mermaid with a compact text flow, and converted wide tables into clean bullet lists to prevent horizontal clipping.
+
 ## 0.1.0 (2026-12-19)
 
 Initial clean release of **OpenCode** (`com.kariumi.opco`) built 100% for Acode's integrated Alpine Linux environment.
