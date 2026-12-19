@@ -1,0 +1,25 @@
+{
+  "id": "com.kariumi.opco",
+  "name": "OpenCode",
+  "main": "main.js",
+  "version": "1.1.7",
+  "readme": "readme.md",
+  "icon": "icon.png",
+  "files": [],
+  "minVersionCode": 290,
+  "license": "MIT",
+  "changelogs": "changelogs.md",
+  "keywords": [
+    "OpenCode",
+    "acode",
+    "alpine",
+    "ai",
+    "coding"
+  ],
+  "price": 0,
+  "author": {
+    "name": "Kariumi",
+    "email": "",
+    "github": "KARIUMI"
+  }
+}
