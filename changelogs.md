@@ -1,23 +1,21 @@
 # Changelog
 
-## 1.1.7 (2026-12-19)
-- **Fix creación de `opencode.jsonc`, `skills/` y `/tmp/oc_pty_<port>`:** reemplaza el `printf` con comillas anidadas (que rompía el escape dentro de `sh -c`) por decodificación `base64 -d` sin comillas conflictivas y con log visible.
-- **Consola limpia:** elimina códigos de color ANSI (`[0;2m`, `[0m`) en la consola de arranque en vivo.
+## 0.1.0 (2026-12-19)
 
-## 1.1.6 (2026-12-19)
-- Añadido subagente **`reviewer`** (revisor en frío, solo lectura, `steps: 6`) para validar diffs, bugs lógicos y seguridad básica antes de cerrar tareas.
-- Añadidas reglas `permissions` con `deny` para acciones irreversibles (`rm -rf /*`, `git push --force*`, `git reset --hard*`).
-- Mantiene `skills/` vacía, `compaction` v2 (`keep.tokens: 12000`, `buffer: "20%"`), `scout` (`steps: 6`) y `debugger` (`steps: 8`, `2-Strikes`).
+Initial clean release of **OpenCode** (`com.kariumi.opco`) built 100% for Acode's integrated Alpine Linux environment.
 
-## 1.1.0 (2026-12-18)
-- Renombrado a **OpenCode** (mantiene ID `com.kariumi.opco` para actualización limpia).
-- Eliminado por completo el soporte y archivos de Termux/AXS (`modules/termux/backend.js`, `docs/AXS_SETUP.md`, `installSelectBoxCoordGuard()`).
-- **Fix de instalación en Acode (Alpine):**
-  - Instala dependencias base (`bash curl tar ca-certificates libstdc++ libgcc`).
-  - Usa instalador oficial standalone de OpenCode v2 (`https://opencode.ai/v2/install`) con fallback limpio `npm install -g --no-audit --no-fund @opencode/cli` (eliminado flag inválido `--allow-scripts`).
-  - Busca binario en `$HOME/.opencode/bin`, `$HOME/.local/bin` y `/usr/local/bin`.
-  - Verifica `opencode --version` tras instalar y registra toda la salida en logs.
-- **Fix `http-probe.js`:** solo códigos HTTP `2xx` cuentan como servidor sano.
-- **Fix sockets PTY en Acode:** aplica rutas cortas `/tmp/oc_pty_<port>` y `/tmp/oc_st_<port>`.
-- **UI:** botón **Copy Logs** en menú y pantalla de error, escape seguro en spinner.
-- Campo opcional `Imiuk Core URL` en ajustes para preparar la integración con `imiuk-core`.
+### What's New
+- **100% Acode Alpine backend** (`modules/acode/backend.js`) with standalone OpenCode v2 installer (`opencode.ai/v2/install`), Alpine dependency setup (`bash`, `curl`, `tar`, `ca-certificates`, `libstdc++`, `libgcc`), and automatic `npm install -g @opencode/cli` fallback.
+- **Live boot console** (`modules/ui/index.js`) featuring phase badges (`DEPS`, `INSTALL`, `BOOT`, `STOP`), progress bar, timestamped logs, ANSI escape stripping, and animated cursor.
+- **Native OpenCode v2 config bootstrap** creating `~/.config/opencode/opencode.jsonc` (only if absent) with `compaction` (`auto: true`, `keep.tokens: 12000`, `buffer: "20%"`), `deny` safety rules, empty `mcp.servers`, and 3 subagents (`scout`, `debugger`, `reviewer`), plus an empty `~/.config/opencode/skills/` directory.
+- **One-tap diagnostics** with **Copy Logs** in both the header menu and error screen.
+
+### What's Improved
+- **Strict Alpine shell wrapping** (`alpineCmd()` via `sh -c '...'`) ensuring `init-alpine.sh` executes builtins and compound commands strictly inside Alpine.
+- **Base64 config decoding** eliminating nested shell-quoting issues when writing `opencode.jsonc`.
+- **Responsive scaling & iframe reuse** using native CSS `zoom` (with `transform-origin: 0 0` fallback) and `transform: none` at `100%`.
+
+### What's Fixed
+- Fixed `http-probe.js` so only HTTP `2xx` responses count as healthy.
+- Fixed silent failures in `Executor.execute()` via `safeExec()` error/output capture.
+- Fixed short PTY and state socket paths (`/tmp/oc_pty_<port>`, `/tmp/oc_st_<port>`) for Android's 108-byte `AF_UNIX` limit.
