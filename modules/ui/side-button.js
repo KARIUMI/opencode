@@ -93,18 +93,18 @@
       btn.style.maxWidth = '34px';
       btn.style.overflow = 'hidden';
       btn.style.marginRight = '0';
-      btn.style.background = 'linear-gradient(180deg, #6d28d9 0%, #9333ea 50%, #581c87 100%)';
-      btn.style.color = '#ffffff';
+      btn.style.background = 'linear-gradient(180deg, #18181b 0%, #09090b 100%)';
+      btn.style.color = '#f4f4f5';
       btn.style.fontWeight = '800';
       btn.style.webkitTextStroke = '0.7px #000000';
       btn.style.paintOrder = 'stroke fill';
-      btn.style.textShadow = '0 1px 2px #000000, 0 0 6px #a855f7';
-      btn.style.borderTop = '1.5px solid #c084fc';
-      btn.style.borderBottom = '1.5px solid #c084fc';
-      btn.style.borderLeft = '1.5px solid #c084fc';
+      btn.style.textShadow = '0 1px 2px #000000';
+      btn.style.borderTop = '1px solid #52525b';
+      btn.style.borderBottom = '1px solid #52525b';
+      btn.style.borderLeft = '1px solid #52525b';
       btn.style.borderRight = 'none';
       btn.style.borderRadius = '10px 0 0 10px';
-      btn.style.boxShadow = '-2px 0 10px rgba(192,132,252,0.85), inset 0 0 8px rgba(168,85,247,0.4)';
+      btn.style.boxShadow = '-2px 0 10px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.06)';
 
       separateFromNeighbors(btn);
       return true;
@@ -129,8 +129,8 @@
       const sideButton = acode.require('sideButton');
       rawBtn = sideButton({
         text,
-        backgroundColor: '#581c87',
-        textColor: '#ffffff',
+        backgroundColor: '#0a0a0a',
+        textColor: '#f4f4f5',
         onclick: () => {
           if (typeof window.__LP_OPCO_ONCLICK__ === 'function') {
             window.__LP_OPCO_ONCLICK__();
