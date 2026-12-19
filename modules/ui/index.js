@@ -33,8 +33,8 @@
         this.header.style.display = hidden ? 'none' : '';
       }
       const viewportHeight = hidden ? '100vh' : 'calc(100vh - 45px)';
-      this.page.style.cssText = 'padding:0 !important;margin:0 !important;overflow:hidden;background:#0d0818;';
-      this.page.body.style.cssText = `padding:0 !important;margin:0 !important;width:100%;overflow:hidden;display:flex;flex-direction:column;height:${viewportHeight};background:#0d0818;`;
+      this.page.style.cssText = 'padding:0 !important;margin:0 !important;overflow:hidden;background:#0a0a0a;';
+      this.page.body.style.cssText = `padding:0 !important;margin:0 !important;width:100%;overflow:hidden;display:flex;flex-direction:column;height:${viewportHeight};background:#0a0a0a;`;
 
       const iframe = this.content?.querySelector('iframe.opencode-iframe');
       if (iframe) {
@@ -79,9 +79,9 @@
 
       this.header = this.page.header || this.page.querySelector('header');
       if (this.header) {
-        this.header.style.background = 'linear-gradient(90deg, #160a2c 0%, #2e1065 100%)';
-        this.header.style.color = '#f3e8ff';
-        this.header.style.borderBottom = '1px solid rgba(192, 132, 252, 0.35)';
+        this.header.style.background = '#0a0a0a';
+        this.header.style.color = '#f4f4f5';
+        this.header.style.borderBottom = '1px solid #27272a';
         const menuBtn = document.createElement('span');
         menuBtn.className = 'icon more_vert';
         menuBtn.style.cssText = 'display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer;position:relative;z-index:20;pointer-events:auto;';
@@ -95,7 +95,7 @@
 
       this.content = document.createElement('div');
       this.content.className = 'opencode-container';
-      this.content.style.cssText = 'width:100%;height:100%;overflow:hidden;position:relative;background:#0d0818;';
+      this.content.style.cssText = 'width:100%;height:100%;overflow:hidden;position:relative;background:#0a0a0a;';
       this.applyLayout();
       this.page.body.appendChild(this.content);
 
@@ -140,8 +140,8 @@
       const menu = document.createElement('div');
       menu.style.cssText = [
         'position:fixed', 'top:48px', 'right:10px',
-        'background:#1e1e24', 'color:#fff',
-        'border:1px solid #333', 'border-radius:8px',
+        'background:#111114', 'color:#fff',
+        'border:1px solid #27272a', 'border-radius:8px',
         'box-shadow:0 6px 20px rgba(0,0,0,0.45)',
         'z-index:10000', 'min-width:190px', 'overflow:hidden'
       ].join(';');
@@ -238,15 +238,15 @@
       wrap.style.cssText = [
         'display:flex', 'flex-direction:column', 'width:100%', 'height:100%',
         'padding:16px', 'box-sizing:border-box', 'gap:12px',
-        'background:radial-gradient(circle at top, #1f103d 0%, #0d0818 65%)',
-        'color:#f3e8ff', 'font-family:monospace'
+        'background:radial-gradient(circle at top, #18181b 0%, #0a0a0a 65%)',
+        'color:#f4f4f5', 'font-family:monospace'
       ].join(';');
 
       const card = document.createElement('div');
       card.style.cssText = [
         'display:flex', 'flex-direction:column', 'flex:1', 'min-height:0',
-        'background:rgba(16, 10, 30, 0.95)',
-        'border:1px solid rgba(192, 132, 252, 0.35)',
+        'background:rgba(17, 17, 20, 0.98)',
+        'border:1px solid #27272a',
         'border-radius:12px', 'overflow:hidden',
         'box-shadow:0 12px 32px rgba(0,0,0,0.45)'
       ].join(';');
@@ -255,14 +255,14 @@
       top.style.cssText = [
         'display:flex', 'align-items:center', 'justify-content:space-between',
         'padding:10px 14px',
-        'background:linear-gradient(90deg, rgba(88,28,135,0.45), rgba(30,27,75,0.45))',
-        'border-bottom:1px solid rgba(192, 132, 252, 0.22)'
+        'background:#111114',
+        'border-bottom:1px solid #27272a'
       ].join(';');
 
       const left = document.createElement('div');
-      left.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e9d5ff;';
+      left.style.cssText = 'display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#f4f4f5;';
       const dot = document.createElement('span');
-      dot.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#a855f7;box-shadow:0 0 10px #a855f7;animation:ocPulse 1.2s ease-in-out infinite;';
+      dot.style.cssText = 'width:8px;height:8px;border-radius:50%;background:#f4f4f5;box-shadow:0 0 8px rgba(244,244,245,0.55);animation:ocPulse 1.2s ease-in-out infinite;';
       const title = document.createElement('span');
       title.textContent = 'opencode // boot-console';
       left.appendChild(dot);
@@ -270,7 +270,7 @@
 
       const badge = document.createElement('span');
       badge.textContent = 'INIT';
-      badge.style.cssText = 'font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(168,85,247,0.2);border:1px solid rgba(192,132,252,0.45);color:#d8b4fe;letter-spacing:0.6px;';
+      badge.style.cssText = 'font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:#18181b;border:1px solid #3f3f46;color:#a1a1aa;letter-spacing:0.6px;';
 
       top.appendChild(left);
       top.appendChild(badge);
@@ -278,7 +278,7 @@
       const progressWrap = document.createElement('div');
       progressWrap.style.cssText = 'width:100%;height:3px;background:rgba(255,255,255,0.06);overflow:hidden;';
       const bar = document.createElement('div');
-      bar.style.cssText = 'height:100%;width:15%;background:linear-gradient(90deg,#7c3aed,#c084fc);transition:width 350ms ease;';
+      bar.style.cssText = 'height:100%;width:15%;background:linear-gradient(90deg,#71717a,#f4f4f5);transition:width 350ms ease;';
       progressWrap.appendChild(bar);
 
       const logArea = document.createElement('div');
@@ -294,8 +294,8 @@
         'display:flex', 'align-items:center', 'justify-content:space-between',
         'padding:9px 14px', 'font-size:11.5px',
         'background:rgba(0,0,0,0.25)',
-        'border-top:1px solid rgba(192, 132, 252, 0.16)',
-        'color:#d8b4fe'
+        'border-top:1px solid #27272a',
+        'color:#a1a1aa'
       ].join(';');
 
       const statusText = document.createElement('span');
@@ -304,7 +304,7 @@
 
       const cursor = document.createElement('span');
       cursor.textContent = '▌';
-      cursor.style.cssText = 'color:#c084fc;margin-left:8px;animation:ocBlink 0.9s steps(1) infinite;';
+      cursor.style.cssText = 'color:#f4f4f5;margin-left:8px;animation:ocBlink 0.9s steps(1) infinite;';
 
       footer.appendChild(statusText);
       footer.appendChild(cursor);
@@ -335,7 +335,7 @@
       let color = '#cbd5e1';
       if (/^\[err\]|falló|error/i.test(line)) color = '#fca5a5';
       else if (/OK:|BIN=|listo|correctamente|installed/i.test(line)) color = '#86efac';
-      else if (/^\[(install|reinstall|check|boot)\]/i.test(line)) color = '#d8b4fe';
+      else if (/^\[(install|reinstall|check|boot)\]/i.test(line)) color = '#a1a1aa';
       else if (/aviso|warning/i.test(line)) color = '#fde68a';
 
       const tsSpan = document.createElement('span');
@@ -371,12 +371,12 @@
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       this.clearContent();
       this.content.innerHTML = `
-        <div style="display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;padding:18px;gap:12px;background:#0d0818;color:#f3e8ff;box-sizing:border-box;font-family:monospace;">
+        <div style="display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;padding:18px;gap:12px;background:#0a0a0a;color:#f4f4f5;box-sizing:border-box;font-family:monospace;">
           <div style="font-size:15px;font-weight:700;color:#fca5a5;">${esc(message)}</div>
-          <pre style="flex:1;max-height:55vh;overflow:auto;background:#140b24;border:1px solid rgba(192,132,252,0.3);border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:#d8b4fe;margin:0;">${esc(logs || '')}</pre>
+          <pre style="flex:1;max-height:55vh;overflow:auto;background:#111114;border:1px solid rgba(192,132,252,0.3);border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:#a1a1aa;margin:0;">${esc(logs || '')}</pre>
           <div style="display:flex;gap:10px;">
-            <button id="lp-oc-retry" style="padding:10px 18px;border:1px solid #c084fc;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#581c87);color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Retry</button>
-            <button id="lp-oc-copy" style="padding:10px 18px;border:1px solid rgba(192,132,252,0.45);border-radius:8px;background:#1e1433;color:#e9d5ff;font-weight:700;font-size:13px;cursor:pointer;">Copy Logs</button>
+            <button id="lp-oc-retry" style="padding:10px 18px;border:1px solid #f4f4f5;border-radius:8px;background:#f4f4f5;color:#0a0a0a;font-weight:700;font-size:13px;cursor:pointer;">Retry</button>
+            <button id="lp-oc-copy" style="padding:10px 18px;border:1px solid rgba(192,132,252,0.45);border-radius:8px;background:#18181b;color:#f4f4f5;font-weight:700;font-size:13px;cursor:pointer;">Copy Logs</button>
           </div>
         </div>
       `;
@@ -396,7 +396,7 @@
       const viewportHeight = hidden ? '100vh' : 'calc(100vh - 45px)';
       const scalePct = Math.min(150, Math.max(70, Number(this.config.get('scale')) || 100));
 
-      this.content.style.cssText = 'flex:1;width:100%;height:100%;overflow:hidden;position:relative;background:#0d0818;';
+      this.content.style.cssText = 'flex:1;width:100%;height:100%;overflow:hidden;position:relative;background:#0a0a0a;';
       this.clearContent();
 
       const iframe = document.createElement('iframe');
